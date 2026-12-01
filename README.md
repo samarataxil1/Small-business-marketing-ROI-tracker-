@@ -233,3 +233,105 @@ Node.js 24 LTS and better-sqlite3 12.4.1.
 - Cloud deployment.
 
 
+## Reproducing the Tests
+
+### Clean Database Setup
+
+Use a fresh copy of the GitHub repository.
+
+1. Run npm ci.
+2. Run node seed.js.
+3. Run npm start.
+4. Open http://localhost:3000.
+
+The seed script creates two fictional campaigns.
+
+### T1 - Initial Financial Calculation
+
+Verify the initial dashboard displays:
+
+- Marketing expenses: $150.00
+- Attributed revenue: $860.00
+- Revenue-based ROI: 473.33%
+- Revenue per dollar: $5.73
+
+### T2 - Campaign Creation and Performance
+
+Create a campaign using:
+
+- Name: Customer Referral Program
+- Channel: Other
+- Platform: Customer Referrals
+- Start date: 2026-11-01
+- End date: 2026-11-30
+
+Record the following performance:
+
+- Marketing expenses: $75.50
+- Hours invested: 3
+- Customer inquiries: 12
+- Completed jobs: 5
+- Attributed revenue: $300
+- Digital clicks: Leave blank
+- Previous sales: $400
+- Current sales: $700
+
+Expected updated dashboard:
+
+- Campaigns: 3
+- Expenses: $225.50
+- Revenue: $1,160.00
+- Overall ROI: 414.41%
+- Revenue per dollar: $5.14
+
+### T3 - Campaign Editing
+
+Select Edit beside a campaign and change its name.
+Save the changes. Verify that the updated name
+appears without creating a duplicate campaign.
+
+### T4 - Required Field Validation
+
+Attempt to submit an empty campaign form.
+The application should prevent submission.
+
+### T5 - Invalid Date Validation
+
+Enter a campaign with a start date of 2026-11-03
+and an end date of 2026-11-02.
+
+The application should reject the submission
+and display an error message.
+
+### T6 - Boundary Case
+
+Temporarily record zero marketing expenses
+for the referral campaign.
+
+Zero expenses should be accepted, but ROI
+and revenue per marketing dollar should
+display N/A because division by zero is undefined.
+
+Restore the original performance values afterward.
+
+### T7 - Missing Record
+
+Open the following URL:
+
+http://localhost:3000/api/campaigns/999999
+
+The API should return a campaign-not-found
+error with HTTP status 404.
+
+### T8 - Database Persistence
+
+Stop the server using Ctrl+C.
+Restart it using npm start.
+Refresh the browser.
+
+Verify that the saved campaigns and financial
+results remain available.
+
+Do not delete or reseed the database during
+the persistence test.
+
