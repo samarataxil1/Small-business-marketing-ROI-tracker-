@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>KYM | Marketing ROI Tracker</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="brand">
+            <h1>KYM</h1>
+            <p>Know Your Marketing</p>
+        </div>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#campaign-section">Campaigns</a>
+            <a href="#performance-section">Performance</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- INTRODUCTION -->
+        <section class="welcome">
+            <p class="eyebrow">SMALL BUSINESS FINTECH</p>
+
+            <h2>Marketing Performance Dashboard</h2>
+
+            <p>
+                Track your marketing expenses, measure
+                financial returns, and make informed
+                business decisions.
+            </p>
+        </section>
+
+        <!-- STATUS MESSAGES -->
+        <div id="message" role="status"
+             aria-live="polite"></div>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+
+            <h2>Financial Overview</h2>
+
+            <div class="summary-grid">
+
+                <article class="summary-card">
+                    <h3>Total Marketing Expenses</h3>
+                    <p id="total-cost">$0.00</p>
+                </article>
+
+                <article class="summary-card">
+                    <h3>Attributed Revenue</h3>
+                    <p id="total-revenue">$0.00</p>
+                </article>
+
+                <article class="summary-card">
+                    <h3>Revenue-Based ROI</h3>
+                    <p id="overall-roi">N/A</p>
+                </article>
+
+                <article class="summary-card">
+                    <h3>Revenue per Dollar</h3>
+                    <p id="revenue-per-dollar">N/A</p>
+                </article>
+
+                <article class="summary-card">
+                    <h3>Active and Recorded Campaigns</h3>
+                    <p id="total-campaigns">0</p>
+                </article>
+
+                <article class="summary-card">
+                    <h3>Hours Invested</h3>
+                    <p id="total-hours">0</p>
+                </article>
+
+                <article class="summary-card">
+                    <h3>Customer Inquiries</h3>
+                    <p id="total-inquiries">0</p>
+                </article>
+
+                <article class="summary-card">
+                    <h3>Completed Jobs</h3>
+                    <p id="total-jobs">0</p>
+                </article>
+
+            </div>
+
+            <p class="note">
+                Revenue-based ROI excludes service delivery
+                costs and does not represent net profit.
+            </p>
+
+        </section>
+
+        <!-- CAMPAIGN COMPARISON -->
+        <section class="panel">
+
+            <h2>Campaign Comparison</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Campaign</th>
+                            <th>Channel</th>
+                            <th>Cost</th>
+                            <th>Revenue</th>
+                            <th>ROI</th>
+                            <th>Revenue/$1</th>
+                            <th>Cost/Job</th>
+                            <th>Sales Change</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="campaign-table">
+                        <tr>
+                            <td colspan="9">
+                                Loading campaigns...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- CREATE OR EDIT CAMPAIGN -->
+        <section id="campaign-section" class="panel">
+
+            <h2 id="campaign-form-title">
+                Create a Campaign
+            </h2>
+
+            <p>
+                Enter the basic information about your
+                marketing campaign.
+            </p>
+
+            <form id="campaign-form">
+
+                <input type="hidden" id="edit-id">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="name">
+                            Campaign Name
+                        </label>
+
+                        <input type="text"
+                               id="name"
+                               required
+                               placeholder="Instagram Promotion">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="channel">
+                            Marketing Channel
+                        </label>
+
+                        <select id="channel" required>
+                            <option value="">
+                                Select a channel
+                            </option>
+
+                            <option value="Social Media">
+                                Social Media
+                            </option>
+
+                            <option value="Door-to-Door">
+                                Door-to-Door
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="platform">
+                            Platform or Location
+                        </label>
+
+                        <input type="text"
+                               id="platform"
+                               required
+                               placeholder="Instagram or neighborhood">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="start-date">
+                            Start Date
+                        </label>
+
+                        <input type="date"
+                               id="start-date"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="end-date">
+                            End Date
+                        </label>
+
+                        <input type="date"
+                               id="end-date"
+                               required>
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                        id="save-campaign">
+                    Save Campaign
+                </button>
+
+                <button type="button"
+                        id="cancel-edit"
+                        class="secondary-button"
+                        hidden>
+                    Cancel Edit
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- PERFORMANCE TRACKING -->
+        <section id="performance-section" class="panel">
+
+            <h2>Record Campaign Performance</h2>
+
+            <p>
+                Enter the latest cumulative totals for
+                your selected campaign.
+            </p>
+
+            <form id="metrics-form">
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label for="campaign-select">
+                            Select Campaign
+                        </label>
+
+                        <select id="campaign-select"
+                                required>
+                            <option value="">
+                                Choose a campaign
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="marketing-cost">
+                            Marketing Expenses ($)
+                        </label>
+
+                        <input type="number"
+                               id="marketing-cost"
+                               min="0"
+                               step="0.01"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hours-spent">
+                            Hours Invested
+                        </label>
+
+                        <input type="number"
+                               id="hours-spent"
+                               min="0"
+                               step="any"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inquiries">
+                            Customer Inquiries
+                        </label>
+
+                        <input type="number"
+                               id="inquiries"
+                               min="0"
+                               step="1"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="completed-jobs">
+                            Completed Jobs
+                        </label>
+
+                        <input type="number"
+                               id="completed-jobs"
+                               min="0"
+                               step="1"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="attributed-revenue">
+                            Attributed Revenue ($)
+                        </label>
+
+                        <input type="number"
+                               id="attributed-revenue"
+                               min="0"
+                               step="0.01"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clicks">
+                            Digital Clicks (Optional)
+                        </label>
+
+                        <input type="number"
+                               id="clicks"
+                               min="0"
+                               step="1"
+                               placeholder="Leave blank if N/A">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="previous-sales">
+                            Previous Period Sales ($)
+                        </label>
+
+                        <input type="number"
+                               id="previous-sales"
+                               min="0"
+                               step="0.01"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="current-sales">
+                            Campaign Period Sales ($)
+                        </label>
+
+                        <input type="number"
+                               id="current-sales"
+                               min="0"
+                               step="0.01"
+                               required>
+                    </div>
+
+                </div>
+
+                <p class="note">
+                    Use comparable sales periods. Changes
+                    in sales do not prove that marketing
+                    caused those changes.
+                </p>
+
+                <button type="submit">
+                    Save Performance
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            KYM | Small Business Marketing ROI Tracker
+        </p>
+        <p>FinTech Academic Project | USD</p>
+    </footer>
+
+</body>
+</html>
