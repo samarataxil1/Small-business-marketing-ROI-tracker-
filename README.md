@@ -1,35 +1,235 @@
-# Small-business-marketing-ROI-tracker-
-A FinTech application to help small-business owners track marketing expenses, customer engagement, and campaign revenue to compare financial performance.
-Problem Statement:
 
-Small-business owners often invest tons of money and time in different marketing methods, such as social media promotions and door-to-door outreach, without a simple way to compare marketing expenses with the revenue generated. This application aims to help owners make more informed marketing budget decisions.
+# KYM — Know Your Marketing
+## Small Business Marketing ROI Tracker
 
-Target Users:
+**Developer:** Samara Taxil
+**University:** University of Central Florida
+**Program:** Master's in Financial Technology
+**Course:** COP5818
+**Project Type:** Individual Final Project
+**Status:** Application Development Completed
 
-Small-business owners who have been operating for approximately one to three years and manage their own marketing activities and budgets.
+## Project Overview
 
-Planned Features:
+KYM is a full-stack FinTech application designed to
+help small-business owners track marketing expenses,
+customer engagement, and campaign revenue to compare
+financial performance across marketing channels.
 
-Record marketing campaigns, platforms, dates, and expenses.
+## Problem Statement
 
-Track time invested and customer engagement.
+Small-business owners often invest money and time
+in marketing methods such as social media promotions
+and door-to-door outreach without a simple way to
+compare marketing expenses with generated revenue.
 
-Record completed jobs and campaign-attributed revenue.
+This application helps owners make more informed
+marketing budget decisions.
 
-Calculate revenue per marketing dollar and revenue-based marketing ROI.
+## Target Users
 
-Compare the financial performance of different marketing channels through a dashboard.
+Small-business owners who have been operating for
+approximately one to three years and manage their
+own marketing activities and budgets.
 
-Planned Technology:
+## Implemented Features
 
-The proposed application will use a browser-based interface, a backend API, and a database. The specific technology stack will be finalized based on course requirements.
+- Create and edit marketing campaigns.
+- Record campaign platforms and dates.
+- Track marketing expenses and time invested.
+- Record customer inquiries and completed jobs.
+- Track campaign-attributed revenue.
+- Record digital marketing clicks.
+- Compare sales before and during campaigns.
+- Calculate revenue-based marketing ROI.
+- Calculate revenue per marketing dollar.
+- Calculate cost per completed job.
+- Compare campaign performance through a dashboard.
+- Validate user inputs and display error messages.
+- Store campaign data persistently using SQLite.
 
-Project Status:
+## Technology Stack
 
-Phase: Proposal and planning (P1)
+- Frontend: HTML, CSS, JavaScript
+- Backend: Node.js and Express
+- Database: SQLite
+- Database Library: better-sqlite3 12.4.1
+- Development Environment: Visual Studio Code
+- Version Control: Git and GitHub
 
-Application development has not started. Features and technical design may be refined during implementation.
+## Installation Instructions
 
-Testing Plan:
+Install Node.js 24 LTS before running the application.
+The application was tested using Node.js 24.23.0
+and better-sqlite3 version 12.4.1.
 
-The application will be tested for financial calculation accuracy, invalid inputs, successful data entry and retrieval, and data persistence after restarting the application.
+Clone the repository:
+
+    git clone https://github.com/samarataxil1/Small-business-marketing-ROI-tracker-.git
+
+Navigate to the project folder:
+
+    cd Small-business-marketing-ROI-tracker-
+
+Install the dependencies:
+
+    npm ci
+
+Generate the fictional sample data:
+
+    node seed.js
+
+Start the application:
+
+    npm start
+
+Open the following URL in a web browser:
+
+    http://localhost:3000
+
+Windows PowerShell users may use npm.cmd instead
+of npm if required by their execution policy.
+
+Keep the server terminal running while using
+the application.
+
+The SQLite database is automatically created
+when the application initializes.
+
+## Project Structure
+
+    marketing-roi-tracker/
+    |-- public/
+    |   |-- index.html
+    |   |-- styles.css
+    |   |-- app.js
+    |-- data/
+    |-- db.js
+    |-- schema.sql
+    |-- server.js
+    |-- seed.js
+    |-- package.json
+    |-- package-lock.json
+    |-- .gitignore
+    |-- README.md
+
+## Financial Calculations
+
+Revenue-Based Marketing ROI (%):
+
+    ((Attributed Revenue - Marketing Cost)
+    / Marketing Cost) * 100
+
+Revenue per Marketing Dollar:
+
+    Attributed Revenue / Marketing Cost
+
+Cost per Completed Job:
+
+    Marketing Cost / Completed Jobs
+
+Sales Change:
+
+    Current Sales - Previous Sales
+
+Sales Change Percentage:
+
+    ((Current Sales - Previous Sales)
+    / Previous Sales) * 100
+
+Monetary values are stored as integer cents in
+the database. Financial results are displayed
+to two decimal places.
+
+Calculations with a zero denominator are
+displayed as N/A.
+
+Revenue-based ROI excludes other operating
+expenses and does not represent net profit.
+
+## Sample Data and Expected Results
+
+The application includes two fictional marketing
+campaigns for demonstration purposes.
+
+| Campaign | Cost | Revenue | ROI |
+|---|---:|---:|---:|
+| Instagram Promotion | $100 | $500 | 400% |
+| Neighborhood Outreach | $50 | $360 | 620% |
+
+Expected initial dashboard results:
+
+- Total campaigns: 2
+- Marketing expenses: $150.00
+- Attributed revenue: $860.00
+- Overall ROI: 473.33%
+- Revenue per marketing dollar: $5.73
+- Marketing hours: 9
+- Customer inquiries: 40
+- Completed jobs: 16
+
+## Database Design
+
+The application uses two relational tables:
+
+- campaigns: Stores campaign information.
+- campaign_metrics: Stores campaign performance.
+
+A foreign key connects campaign performance
+records to their respective campaigns.
+
+Performance submissions represent cumulative
+campaign totals. The dashboard uses the latest
+performance record to prevent double-counting.
+
+## API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /api/health | Server health |
+| GET | /api/campaigns | Retrieve campaigns |
+| POST | /api/campaigns | Create campaign |
+| GET | /api/campaigns/:id | Retrieve campaign |
+| PUT | /api/campaigns/:id | Update campaign |
+| POST | /api/campaigns/:id/metrics | Record performance |
+| GET | /api/dashboard | Retrieve financial summary |
+
+## Testing
+
+The following eight test categories passed
+during local application testing:
+
+1. Financial calculation accuracy.
+2. Campaign creation.
+3. Campaign performance submission.
+4. Campaign editing.
+5. Empty required fields.
+6. Invalid date validation.
+7. Zero-cost and missing-record handling.
+8. Database persistence after server restart.
+
+A fresh installation initially encountered
+SQLite dependency compatibility issues.
+
+The application successfully launched in a
+separate test folder after switching to
+Node.js 24 LTS and better-sqlite3 12.4.1.
+
+## Limitations
+
+- Marketing information is entered manually.
+- No external marketing platform integrations.
+- No user authentication or multi-user management.
+- Sales comparisons do not establish causation.
+- Revenue-based ROI excludes operating costs.
+- The application is a local academic prototype.
+
+## Future Improvements
+
+- Automated marketing platform integrations.
+- User authentication.
+- Advanced financial visualizations.
+- Downloadable financial reports.
+- Cloud deployment.
+
+
